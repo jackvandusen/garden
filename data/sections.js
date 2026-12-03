@@ -1,35 +1,56 @@
-// Garden sections drawn over images/yard-satellite.jpg (640 x 470 pixels).
+// Garden areas drawn over images/garden-map.jpg (the owner's hand-drawn map, 2000 x 1671 pixels).
 // "points" are x,y pixel positions on that image. Change "name" and "blurb" freely.
 // The "id" must match the "section" column in plants.csv.
+// Order matters: later areas sit on top, so the beds inside area 3 come after area 3.
 window.GARDEN_SECTIONS = [
-  {
-    id: "front",
-    name: "Front garden",
-    blurb: "Along the street, west of the driveway.",
-    points: "60,392 345,392 345,466 60,466"
-  },
-  {
-    id: "west",
-    name: "West garden",
-    blurb: "The side yard west of the house.",
-    points: "55,150 232,150 232,388 55,388"
-  },
-  {
-    id: "north",
-    name: "Back garden",
-    blurb: "Behind the house, under the big trees.",
-    points: "205,118 440,118 440,208 205,208"
-  },
-  {
-    id: "east",
-    name: "East bed",
-    blurb: "Between the house and the side street.",
-    points: "412,212 478,212 478,328 412,328"
-  },
-  {
-    id: "corner",
-    name: "Corner bed",
-    blurb: "East of the driveway, by the corner.",
-    points: "404,332 500,332 500,466 404,466"
-  }
+  { id: "a1", name: "Area 1", blurb: "",
+    points: "97,98 277,100 188,188 188,648 97,648" },
+  { id: "a2", name: "Area 2", blurb: "",
+    points: "97,706 188,706 188,828 245,888 540,888 575,925 580,955 100,955" },
+  { id: "a3", name: "Area 3", blurb: "",
+    points: "188,390 215,385 245,350 330,345 395,315 430,280 470,290 500,280 497,215 500,175 530,160 560,160 550,215 560,270 590,290 612,290 612,365 575,380 558,430 570,520 578,665 612,792 540,888 245,888 188,828" },
+  { id: "a3-1", name: "Area 3.1", blurb: "",
+    points: "230,695 315,680 340,690 385,790 375,830 345,850 240,850 222,820 218,740" },
+  { id: "a3-2", name: "Area 3.2", blurb: "",
+    points: "235,392 340,388 372,420 372,520 345,600 300,632 230,630 213,580 220,470" },
+  { id: "a3-3", name: "Area 3.3", blurb: "",
+    points: "420,400 510,400 535,440 520,470 440,540 405,535 398,470 405,415" },
+  { id: "a3-4", name: "Area 3.4", blurb: "",
+    points: "520,540 545,545 553,600 530,680 495,720 495,750 470,755 420,720 397,690 400,630 440,590" },
+  { id: "a4", name: "Area 4", blurb: "",
+    points: "188,188 277,100 612,97 612,155 560,160 530,160 500,175 497,215 500,280 470,290 430,280 395,315 330,345 245,350 215,385 188,390" },
+  { id: "a5", name: "Area 5", blurb: "",
+    points: "612,97 1290,92 1292,285 1220,285 1150,230 1050,175 950,155 800,145 655,140 612,140" },
+  { id: "a6", name: "Area 6", blurb: "",
+    points: "1100,360 1150,338 1365,325 1425,330 1447,365 1450,445 1397,445 1397,362" },
+  { id: "a7", name: "Area 7", blurb: "",
+    points: "1290,92 1880,82 1880,178 1290,183" },
+  { id: "a8", name: "Area 8", blurb: "",
+    points: "1290,183 1880,178 1880,392 1775,392 1740,330 1680,300 1600,288 1292,285" },
+  { id: "a9", name: "Area 9", blurb: "",
+    points: "1530,345 1610,342 1700,370 1735,420 1720,520 1712,600 1730,700 1735,820 1700,870 1632,918 1610,880 1580,830 1530,790 1510,730 1505,665 1575,660 1575,575 1605,572 1605,447 1485,447 1490,385" },
+  { id: "a10", name: "Area 10", blurb: "",
+    points: "1775,392 1880,392 1880,860 1790,860 1795,800 1785,700 1760,600 1765,520 1790,450" },
+  { id: "a11", name: "Area 11", blurb: "",
+    points: "1640,1000 1720,935 1785,862 1880,860 1880,1237 1640,1237" },
+  { id: "a12", name: "Area 12", blurb: "",
+    points: "1645,1240 1880,1240 1880,1525 1660,1525 1660,1278 1645,1278" },
+  { id: "a13", name: "Area 13", blurb: "",
+    points: "1097,1210 1133,1210 1135,1240 1590,1240 1590,1327 1097,1327" },
+  { id: "a14", name: "Area 14", blurb: "",
+    points: "1175,1363 1605,1363 1605,1530 1100,1530 1140,1450" },
+  { id: "a15", name: "Area 15", blurb: "",
+    points: "1662,1540 1880,1540 1882,1655 1662,1645" },
+  { id: "a16", name: "Area 16", blurb: "",
+    points: "1095,1535 1597,1535 1597,1645 770,1617 1040,1555" },
+  { id: "a17", name: "Area 17", blurb: "",
+    points: "420,1195 833,1195 833,1245 1048,1245 1048,1363 1080,1365 1078,1440 1050,1510 990,1550 670,1612 420,1605" },
+  { id: "a18", name: "Area 18", blurb: "",
+    points: "100,1195 420,1195 420,1605 245,1600 190,1585 140,1545 110,1500 103,1455" },
+  { id: "a19", name: "Area 19", blurb: "",
+    points: "612,760 1057,760 1057,955 612,955" },
+  { id: "a20", name: "Area 20", blurb: "",
+    points: "1133,757 1158,757 1158,938 1133,938" },
+  { id: "a21", name: "Area 21", blurb: "",
+    points: "1445,745 1465,785 1490,830 1492,862 1445,862" }
 ];

@@ -145,8 +145,9 @@
     }
     $("peek-more").textContent =
       list.length > PEEK_MAX ? `+ ${list.length - PEEK_MAX} more · click to see all` : "Click to see photos";
-    box.classList.toggle("left", s.cx >= 320);
-    box.classList.toggle("right", s.cx < 320);
+    const mid = $("map").viewBox.baseVal.width / 2;
+    box.classList.toggle("left", s.cx >= mid);
+    box.classList.toggle("right", s.cx < mid);
     box.hidden = false;
   }
 

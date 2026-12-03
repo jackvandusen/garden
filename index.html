@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Source+Sans+3:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=2">
+  <link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
   <header class="site-header">
@@ -22,8 +22,8 @@
 
     <figure class="map">
       <div class="map-frame">
-        <svg id="map" viewBox="0 0 640 470" role="group" aria-label="Map of the garden areas">
-          <image href="images/yard-satellite.jpg" x="0" y="0" width="640" height="470" />
+        <svg id="map" viewBox="0 0 2000 1671" role="group" aria-label="Map of the garden areas">
+          <image href="images/garden-map.jpg" x="0" y="0" width="2000" height="1671" />
           <g id="sections"></g>
         </svg>
         <div class="peek" id="peek" hidden>
@@ -32,7 +32,6 @@
           <p class="peek-more" id="peek-more"></p>
         </div>
       </div>
-      <figcaption class="attribution">Imagery ©2026 Airbus, Maxar Technologies, Vexcel Imaging US, Inc. · Map data ©2026 Google</figcaption>
     </figure>
 
     <section class="area" id="area" aria-live="polite">
@@ -56,7 +55,7 @@
   </main>
 
   <footer class="site-footer">
-    <p>Garden and photos by the gardener. Map imagery from Google.</p>
+    <p>Garden, map and photos by the gardener.</p>
   </footer>
 
   <dialog id="viewer" aria-labelledby="viewer-title">
@@ -74,7 +73,7 @@
     </div>
   </dialog>
 
-  <script src="data/sections.js?v=2"></script>
-  <script src="app.js?v=2"></script>
+  <script src="data/sections.js?v=3"></script>
+  <script src="app.js?v=3"></script>
 </body>
 </html>

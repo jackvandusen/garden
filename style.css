@@ -88,36 +88,26 @@ h1 { font-size: clamp(2.8rem, 8vw, 4.6rem); margin: .3rem 0 .8rem; letter-spacin
   box-shadow: 0 0 0 1px var(--line), 0 20px 50px rgba(0,0,0,.45);
 }
 #map { display: block; width: 100%; height: auto; }
-#map image { filter: brightness(.78) saturate(.9); }
 .attribution { font-size: .7rem; color: var(--faint); margin-top: .4rem; }
 
+/* The hand-drawn map already shows each bed and its number, so the
+   clickable areas are invisible until hovered or chosen. */
 .section-shape {
-  fill: rgba(236, 229, 213, .04);
-  stroke: rgba(236, 229, 213, .6);
-  stroke-width: 1.5;
+  fill: rgba(0, 0, 0, 0);
+  stroke: none;
   cursor: pointer;
-  transition: fill .15s, stroke .15s;
+  transition: fill .15s;
   outline: none;
 }
 .section-shape:hover,
 .section-shape:focus-visible,
 .section-shape.active {
-  fill: rgba(227, 180, 90, .28);
-  stroke: var(--gold);
-  stroke-width: 3;
+  fill: rgba(227, 180, 90, .45);
+  stroke: var(--bg);
+  stroke-width: 7;
+  stroke-linejoin: round;
 }
-.section-label {
-  font: 600 12px var(--sans);
-  letter-spacing: .12em;
-  text-transform: uppercase;
-  fill: var(--text);
-  paint-order: stroke;
-  stroke: rgba(15, 20, 17, .7);
-  stroke-width: 3px;
-  pointer-events: none;
-}
-
-@media (max-width: 600px) { .section-label { display: none; } }
+.section-label { display: none; }
 
 /* Hover preview card on the map */
 .peek {

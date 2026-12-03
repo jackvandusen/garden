@@ -11,7 +11,7 @@ This file tells Claude (or any helper) everything needed to keep working on this
 
 ## What the site does
 
-1. A satellite map of the yard with outlined garden areas.
+1. The owner's hand-drawn map of the house and garden (numbered areas), with a clickable outline over each area.
 2. On a computer, hovering over an area shows a small card listing its plants. Clicking an area, or tapping it on a phone, shows that area's plants as large photo cards below the map.
 3. Clicking a plant opens a photo viewer with a large photo, next and previous arrows (swipe on phones), the botanical name and notes.
 4. An A–Z list of every plant at the bottom.
@@ -26,7 +26,7 @@ This file tells Claude (or any helper) everything needed to keep working on this
 | `app.js` | All behavior: reads the plant list, draws the map areas, cards and viewer. |
 | `data/plants.csv` | **The plant list. Most updates happen here.** |
 | `data/sections.js` | Garden area names, one-line descriptions and outlines on the map. |
-| `images/yard-satellite.jpg` | Map background: a Google Maps satellite screenshot, 640×470 px. |
+| `images/garden-map.jpg` | Map background: the owner's hand-drawn map, 2000×1671 px. (`images/yard-satellite.jpg` is the old Google satellite map, no longer used.) |
 | `images/plants/` | Full-size plant photos. |
 | `images/plants/thumbs/` | Small versions (same file names) used on the cards. If one is missing, the full photo is used. |
 | `README.md` | Short human-readable overview. |
@@ -45,7 +45,7 @@ west,Bigleaf hydrangea,Hydrangea macrophylla,Planted 2015,hydrangea-1.jpg;hydran
 
 ### data/sections.js
 
-Each area has `id`, `name`, `blurb` and `points`, which are x,y pixel corners of the outline on the 640×470 satellite image. **The current five areas (front, west, north/"Back garden", east, corner) are guesses** drawn from the satellite image before the owner described his real beds. Redraw them to match how he describes his garden. Outlines can be any polygon, not just rectangles. If you rename an `id`, update the `section` column in `plants.csv` to match.
+Each area has `id`, `name`, `blurb` and `points`, which are x,y pixel corners of the outline on the 2000×1671 hand-drawn map. The areas follow the numbers on his drawing: ids `a1`…`a21`, with `a3-1`…`a3-4` for the beds inside area 3 (listed after `a3` so they sit on top). Names are "Area 1" and so on until he gives real names; blurbs are empty. The outlines are invisible until hovered or chosen, because the drawing already shows the beds. Outlines can be any polygon, not just rectangles. If you rename an `id`, update the `section` column in `plants.csv` to match.
 
 ## Look and feel (chosen by the owner, keep it)
 
@@ -57,19 +57,19 @@ Each area has `id`, `name`, `blurb` and `points`, which are x,y pixel corners of
 
 ## Rules
 
-- **Google credit:** the line "Imagery ©2026 Airbus, Maxar Technologies, Vexcel Imaging US, Inc. · Map data ©2026 Google" must stay visible under the map while the Google satellite image is used. If the map is replaced with his own drawing or a drone photo, the credit can be removed.
+- **Google credit:** removed now that the map is his own drawing. If the Google satellite image is ever used again, put back "Imagery ©2026 Airbus, Maxar Technologies, Vexcel Imaging US, Inc. · Map data ©2026 Google" under the map.
 - **Privacy:** the site intentionally shows no street address and no owner name. Don't add either unless the owner explicitly asks.
 - **Photos:** before adding, resize to about 1600 px on the long side (JPEG quality ~82), make ~400 px thumbnails with the same name in `thumbs/`, and **remove GPS/location data** (EXIF). Use simple lowercase file names with hyphens (for example `bleeding-heart-1.jpg`).
-- **Browser caching:** `index.html` loads `style.css?v=2`, `app.js?v=2` and `data/sections.js?v=2`. Whenever you change one of those files, bump the number (`v=3` and so on) in `index.html` so visitors get the new version. `plants.csv` is always fetched fresh, so it needs no number.
+- **Browser caching:** `index.html` loads `style.css?v=3`, `app.js?v=3` and `data/sections.js?v=3`. Whenever you change one of those files, bump the number (`v=4` and so on) in `index.html` so visitors get the new version. `plants.csv` is always fetched fresh, so it needs no number.
 - Test changes before publishing if you can, at both phone and computer widths.
 
 ## Still to do (as of the handoff)
 
 1. Real site title and intro sentence (now "The Garden" / "A shady, tree-filled yard.").
-2. Real garden areas: redraw the outlines and names from the owner's description.
+2. Real names (and optional one-line descriptions) for the numbered areas. The outlines are done.
 3. Real plant list in `data/plants.csv`.
 4. Plant photos (the owner has high-quality photos).
-5. Optional: replace the satellite image with a sharper map, his own drawing or a drone photo. The outlines would then need redrawing on the new image's pixel grid; keep the `viewBox` in `index.html` matching the image size.
+5. Done: the satellite image is replaced by his drawing. If the drawing changes, redraw outlines on the new image's pixel grid and keep the `viewBox` in `index.html` matching the image size.
 6. Optional: an "About this garden" section, or a custom domain (about $10–15/year, the only part that costs money).
 
 ## How the owner will send content
