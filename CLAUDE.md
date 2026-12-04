@@ -15,7 +15,7 @@ This file tells Claude (or any helper) everything needed to keep working on this
 2. On a computer, hovering over an area shows a small card listing its plants. Clicking an area, or tapping it on a phone, shows that area's plants as large photo cards below the map.
 3. Clicking a plant opens a photo viewer with a large photo, next and previous arrows (swipe on phones), the botanical name and notes.
 4. An A–Z list of every plant at the bottom.
-5. Area buttons above the map do the same as clicking the map.
+5. There are no area buttons: the owner had them removed (Dec 2026), so the map is the only way to choose an area.
 
 ## Files
 
@@ -39,17 +39,18 @@ west,Bigleaf hydrangea,Hydrangea macrophylla,Planted 2015,hydrangea-1.jpg;hydran
 ```
 
 - `section` must match an `id` in `data/sections.js`.
+- Every area starts with an "Area Shots" row (owner's request) for photos of the whole area. It shows as the first card but is left out of the hover list and the A–Z list.
 - `photos` = file names in `images/plants/`, separated by semicolons. The first one is the card photo. Blank = "photo coming soon."
 - Wrap any field that contains a comma in double quotes.
-- **Current state:** the rows are placeholders ("Example plant A" and so on). Replace them all with the real list.
+- **Current state:** the real list (common names only, no botanical names or photos yet), built from the owner's "Plant Names by Areas" Pages document via `Plant list.csv` on his Desktop. His "7 / 8" list is all in a7; his "22" (Nootka rose) was deleted at his request.
 
 ### data/sections.js
 
-Each area has `id`, `name`, `blurb` and `points`, which are x,y pixel corners of the outline on the 2000×1671 hand-drawn map. The areas follow the numbers on his drawing: ids `a1`…`a21`, with `a3-1`…`a3-4` for the beds inside area 3 (listed after `a3` so they sit on top). Names are "Area 1" and so on until he gives real names; blurbs are empty. The outlines are invisible until hovered or chosen, because the drawing already shows the beds. Outlines can be any polygon, not just rectangles. If you rename an `id`, update the `section` column in `plants.csv` to match.
+Each area has `id`, `name`, `blurb` and `points`, which are x,y pixel corners of the outline on the 2000×1671 hand-drawn map. The areas follow the numbers on his drawing: ids `a1`…`a21` (no `a8`: the owner merged areas 7 and 8 into Area 7 and the drawing was repainted to match), with `a3-1`…`a3-4` for the beds inside area 3 (listed after `a3` so they sit on top). Names are "Area 1" and so on until he gives real names; blurbs are empty. The outlines are invisible until hovered or chosen, because the drawing already shows the beds. Outlines can be any polygon, not just rectangles. If you rename an `id`, update the `section` column in `plants.csv` to match.
 
 ## Look and feel (chosen by the owner, keep it)
 
-- Layout: centered header, area buttons, wide map, then photo cards (4 across on desktop, 2 on phones), then the A–Z list.
+- Layout: centered header, wide map (no area buttons, by the owner's choice), then photo cards (4 across on desktop, 2 on phones), then the A–Z list.
 - Colors: dark forest green background `#1c2620`, panels `#243129` / `#2c3a31`, lines `#34433a`, cream text `#ece5d5`, muted `#b9b3a3`, gold highlights `#e3b45a`.
 - Fonts (Google Fonts): **Fraunces** for headings, **Source Sans 3** for body text.
 - Photo cards are tall (4:5). If most of his photos are wide landscape shots, consider changing the card shape in `style.css` (`.card-photo { aspect-ratio }`).
@@ -60,14 +61,14 @@ Each area has `id`, `name`, `blurb` and `points`, which are x,y pixel corners of
 - **Google credit:** removed now that the map is his own drawing. If the Google satellite image is ever used again, put back "Imagery ©2026 Airbus, Maxar Technologies, Vexcel Imaging US, Inc. · Map data ©2026 Google" under the map.
 - **Privacy:** the site intentionally shows no street address and no owner name. Don't add either unless the owner explicitly asks.
 - **Photos:** before adding, resize to about 1600 px on the long side (JPEG quality ~82), make ~400 px thumbnails with the same name in `thumbs/`, and **remove GPS/location data** (EXIF). Use simple lowercase file names with hyphens (for example `bleeding-heart-1.jpg`).
-- **Browser caching:** `index.html` loads `style.css?v=3`, `app.js?v=3` and `data/sections.js?v=3`. Whenever you change one of those files, bump the number (`v=4` and so on) in `index.html` so visitors get the new version. `plants.csv` is always fetched fresh, so it needs no number.
+- **Browser caching:** `index.html` loads `style.css?v=4`, `app.js?v=6` and `data/sections.js?v=4`, and the map picture as `images/garden-map.jpg?v=2`. Whenever you change one of those files, bump its number in `index.html` so visitors get the new version. `plants.csv` is always fetched fresh, so it needs no number.
 - Test changes before publishing if you can, at both phone and computer widths.
 
 ## Still to do (as of the handoff)
 
 1. Real site title and intro sentence (now "The Garden" / "A shady, tree-filled yard.").
 2. Real names (and optional one-line descriptions) for the numbered areas. The outlines are done.
-3. Real plant list in `data/plants.csv`.
+3. Done: plant list in `data/plants.csv` (botanical names still optional to add).
 4. Plant photos (the owner has high-quality photos).
 5. Done: the satellite image is replaced by his drawing. If the drawing changes, redraw outlines on the new image's pixel grid and keep the `viewBox` in `index.html` matching the image size.
 6. Optional: an "About this garden" section, or a custom domain (about $10–15/year, the only part that costs money).

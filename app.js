@@ -52,6 +52,8 @@
   }
 
   const plantsIn = (id) => plants.filter((p) => p.section === id);
+  // "Area Shots" holds photos of a whole area: shown as a card, but not listed as a plant.
+  const isPlant = (p) => p.name.toLowerCase() !== "area shots";
 
   // ---------- Map ----------
   function centroid(points) {
@@ -96,30 +98,8 @@
     });
   }
 
-  function drawPills() {
-    const nav = $("pills");
-    nav.innerHTML = "";
-    SECTIONS.forEach((s) => {
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "pill";
-      btn.dataset.id = s.id;
-      btn.textContent = s.name;
-      const n = plantsIn(s.id).length;
-      if (n) {
-        const c = document.createElement("span");
-        c.className = "count";
-        c.textContent = n;
-        btn.appendChild(c);
-      }
-      btn.addEventListener("click", () => pin(s.id, false));
-      nav.appendChild(btn);
-    });
-    highlight(pinned);
-  }
-
   function highlight(id) {
-    document.querySelectorAll(".section-shape, .pill").forEach((el) => {
+    document.querySelectorAll(".section-shape").forEach((el) => {
       el.classList.toggle("active", el.dataset.id === id);
     });
   }
@@ -129,7 +109,7 @@
     const box = $("peek");
     const s = id && sectionById[id];
     if (!s) { box.hidden = true; return; }
-    const list = plantsIn(id);
+    const list = plantsIn(id).filter(isPlant);
     $("peek-title").textContent = s.name;
     const ul = $("peek-list");
     ul.innerHTML = "";
@@ -217,9 +197,17 @@
   function drawAZ() {
     const az = $("az");
     az.innerHTML = "";
-    [...plants]
-      .sort((a, b) => a.name.localeCompare(b.name))
-      .forEach((p) => {
+    // One line per plant name, listing every area it grows in.
+    const byName = new Map();
+    plants.filter(isPlant).forEach((p) => {
+      const key = p.name.toLowerCase();
+      if (!byName.has(key)) byName.set(key, []);
+      byName.get(key).push(p);
+    });
+    [...byName.values()]
+      .sort((a, b) => a[0].name.localeCompare(b[0].name))
+      .forEach((group) => {
+        const p = group.find((x) => x.photos.length) || group[0];
         const li = document.createElement("li");
         const btn = document.createElement("button");
         btn.type = "button";
@@ -227,8 +215,12 @@
         btn.addEventListener("click", () => openViewer(p));
         const where = document.createElement("span");
         where.className = "where";
-        const s = sectionById[p.section];
-        where.textContent = s ? ` · ${s.name}` : "";
+        const names = group
+          .map((x) => sectionById[x.section])
+          .filter(Boolean)
+          .sort((a, b) => SECTIONS.indexOf(a) - SECTIONS.indexOf(b))
+          .map((x) => x.name);
+        where.textContent = names.length ? ` · ${[...new Set(names)].join(", ")}` : "";
         li.append(btn, where);
         az.appendChild(li);
       });
@@ -293,12 +285,10 @@
 
   // ---------- Start ----------
   drawSections();
-  drawPills();
   fetch("data/plants.csv", { cache: "no-cache" })
     .then((r) => { if (!r.ok) throw new Error(r.status); return r.text(); })
     .then((text) => {
       plants = parseCSV(text).map(toPlant);
-      drawPills();
       drawAZ();
       showArea(pinned);
     })

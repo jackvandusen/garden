@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Source+Sans+3:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=3">
+  <link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
   <header class="site-header">
@@ -18,12 +18,10 @@
   </header>
 
   <main class="wrap">
-    <nav class="pills" id="pills" aria-label="Garden areas"></nav>
-
     <figure class="map">
       <div class="map-frame">
         <svg id="map" viewBox="0 0 2000 1671" role="group" aria-label="Map of the garden areas">
-          <image href="images/garden-map.jpg" x="0" y="0" width="2000" height="1671" />
+          <image href="images/garden-map.jpg?v=2" x="0" y="0" width="2000" height="1671" />
           <g id="sections"></g>
         </svg>
         <div class="peek" id="peek" hidden>
@@ -37,7 +35,7 @@
     <section class="area" id="area" aria-live="polite">
       <div class="area-empty" id="area-empty">
         <h2>Pick a spot on the map</h2>
-        <p>Each outlined area is a part of the garden. Choose one to see its plants.</p>
+        <p>Each numbered area is a part of the garden. Choose one to see its plants.</p>
       </div>
       <div id="area-body" hidden>
         <div class="area-head">
@@ -73,7 +71,7 @@
     </div>
   </dialog>
 
-  <script src="data/sections.js?v=3"></script>
-  <script src="app.js?v=3"></script>
+  <script src="data/sections.js?v=4"></script>
+  <script src="app.js?v=6"></script>
 </body>
 </html>
