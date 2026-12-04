@@ -223,3 +223,5 @@ dialog#viewer::backdrop { background: rgba(8, 12, 10, .85); }
 #viewer-title { margin: .75rem 0 0; font-size: 1.8rem; font-weight: 600; color: var(--gold); }
 .viewer-botanical { font-style: italic; color: var(--muted); margin: .1rem 0 0; }
 .viewer-notes { margin: .5rem 0 0; }
+
+.nowrap { white-space: nowrap; }
