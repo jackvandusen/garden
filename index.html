@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Source+Sans+3:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=5">
+  <link rel="stylesheet" href="style.css?v=6">
 </head>
 <body>
   <header class="site-header">
@@ -21,8 +21,38 @@
     <figure class="map">
       <div class="map-frame">
         <svg id="map" viewBox="0 0 2000 1671" role="group" aria-label="Map of the garden areas">
-          <image href="images/garden-map.jpg?v=2" x="0" y="0" width="2000" height="1671" />
+          <image href="images/garden-map.svg?v=1" x="0" y="0" width="2000" height="1671" />
           <g id="sections"></g>
+          <g id="map-labels" aria-hidden="true">
+            <g class="badge" transform="translate(142 388)"><circle r="46"/><text>1</text></g>
+            <g class="badge" transform="translate(148 888)"><circle r="46"/><text>2</text></g>
+            <g class="badge" transform="translate(365 640)"><circle r="46"/><text>3</text></g>
+            <g class="badge" transform="translate(290 212)"><circle r="46"/><text>4</text></g>
+            <g class="badge" transform="translate(1070 148)"><circle r="46"/><text>5</text></g>
+            <g class="badge" transform="translate(1560 130)"><circle r="46"/><text>7</text></g>
+            <g class="badge" transform="translate(1652 626)"><circle r="46"/><text>9</text></g>
+            <g class="badge" transform="translate(1830 594)"><circle r="46"/><text>10</text></g>
+            <g class="badge" transform="translate(1770 1037)"><circle r="46"/><text>11</text></g>
+            <g class="badge" transform="translate(1795 1370)"><circle r="46"/><text>12</text></g>
+            <g class="badge" transform="translate(1470 1285)"><circle r="46"/><text>13</text></g>
+            <g class="badge" transform="translate(1348 1438)"><circle r="46"/><text>14</text></g>
+            <g class="badge" transform="translate(1770 1588)"><circle r="46"/><text>15</text></g>
+            <g class="badge" transform="translate(1316 1588)"><circle r="46"/><text>16</text></g>
+            <g class="badge" transform="translate(740 1400)"><circle r="46"/><text>17</text></g>
+            <g class="badge" transform="translate(266 1385)"><circle r="46"/><text>18</text></g>
+            <g class="badge" transform="translate(713 808)"><circle r="46"/><text>19</text></g>
+            <g class="badge badge-sm" transform="translate(297 783)"><circle r="31"/><text>3.1</text></g>
+            <g class="badge badge-sm" transform="translate(284 517)"><circle r="31"/><text>3.2</text></g>
+            <g class="badge badge-sm" transform="translate(466 469)"><circle r="31"/><text>3.3</text></g>
+            <g class="badge badge-sm" transform="translate(466 658)"><circle r="31"/><text>3.4</text></g>
+            <g class="badge badge-sm" transform="translate(1305 338)"><circle r="31"/><text>6</text></g>
+            <g class="badge badge-sm" transform="translate(1146 846)"><circle r="31"/><text>20</text></g>
+            <g class="badge badge-sm" transform="translate(1468 815)"><circle r="31"/><text>21</text></g>
+            <text class="place" x="990" y="560">House</text>
+            <text class="place" x="1300" y="1080">House</text>
+            <text class="place" x="958" y="1075">Carport</text>
+            <text class="place place-dark" x="468" y="1075">Driveway</text>
+          </g>
         </svg>
         <div class="peek" id="peek" hidden>
           <p class="peek-title" id="peek-title"></p>

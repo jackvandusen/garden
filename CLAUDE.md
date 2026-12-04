@@ -26,7 +26,8 @@ This file tells Claude (or any helper) everything needed to keep working on this
 | `app.js` | All behavior: reads the plant list, draws the map areas, cards and viewer. |
 | `data/plants.csv` | **The plant list. Most updates happen here.** |
 | `data/sections.js` | Garden area names, one-line descriptions and outlines on the map. |
-| `images/garden-map.jpg` | Map background: the owner's hand-drawn map, 2000×1671 px. (`images/yard-satellite.jpg` is the old Google satellite map, no longer used.) |
+| `images/garden-map.svg` | Map background (Dec 2026): a clean vector redraw of the owner's hand-drawn map, same 2000×1671 grid. Built from `images/garden-map.jpg` by `tools/redraw-map.py` (kept on his Mac only, not on GitHub): it traces the colour shapes, softens the palette, and draws stones, pond, shrubs and tree as symbols. |
+| `images/garden-map.jpg` | His hand-drawn map (areas 7/8 merged). The source for the SVG; no longer shown. (`images/yard-satellite.jpg` is the old Google satellite map, no longer used.) |
 | `images/plants/` | Full-size plant photos. |
 | `images/plants/thumbs/` | Small versions (same file names) used on the cards. If one is missing, the full photo is used. |
 | `README.md` | Short human-readable overview. |
@@ -46,7 +47,7 @@ west,Bigleaf hydrangea,Hydrangea macrophylla,Planted 2015,hydrangea-1.jpg;hydran
 
 ### data/sections.js
 
-Each area has `id`, `name`, `blurb` and `points`, which are x,y pixel corners of the outline on the 2000×1671 hand-drawn map. The areas follow the numbers on his drawing: ids `a1`…`a21` (no `a8`: the owner merged areas 7 and 8 into Area 7 and the drawing was repainted to match), with `a3-1`…`a3-4` for the beds inside area 3 (listed after `a3` so they sit on top). Names are "Area 1" and so on until he gives real names; blurbs are empty. The outlines are invisible until hovered or chosen, because the drawing already shows the beds. Outlines can be any polygon, not just rectangles. If you rename an `id`, update the `section` column in `plants.csv` to match.
+Each area has `id`, `name`, `blurb` and `points`, which are x,y pixel corners of the outline on the 2000×1671 hand-drawn map. The areas follow the numbers on his drawing: ids `a1`…`a21` (no `a8`: the owner merged areas 7 and 8 into Area 7 and the drawing was repainted to match), with `a3-1`…`a3-4` for the beds inside area 3 (listed after `a3` so they sit on top). Names are "Area 1" and so on until he gives real names; blurbs are empty. The outlines are invisible until hovered or chosen, because the drawing already shows the beds. Outlines can be any polygon, not just rectangles. The numbered markers and the House/Carport/Driveway labels are in `index.html` (`<g id="map-labels">`), placed by hand; move them there if an area changes. If you rename an `id`, update the `section` column in `plants.csv` to match.
 
 ## Look and feel (chosen by the owner, keep it)
 
@@ -59,14 +60,14 @@ Each area has `id`, `name`, `blurb` and `points`, which are x,y pixel corners of
 ## Rules
 
 - **Google credit:** removed now that the map is his own drawing. If the Google satellite image is ever used again, put back "Imagery ©2026 Airbus, Maxar Technologies, Vexcel Imaging US, Inc. · Map data ©2026 Google" under the map.
-- **Privacy:** the site intentionally shows no street address and no owner name. Don't add either unless the owner explicitly asks.
+- **Privacy:** the site intentionally shows no street address and no owner last name. The title uses his first name, "Jack", at his request (Dec 2026). Don't add more unless he explicitly asks.
 - **Photos:** before adding, resize to about 1600 px on the long side (JPEG quality ~82), make ~400 px thumbnails with the same name in `thumbs/`, and **remove GPS/location data** (EXIF). Use simple lowercase file names with hyphens (for example `bleeding-heart-1.jpg`).
-- **Browser caching:** `index.html` loads `style.css?v=4`, `app.js?v=6` and `data/sections.js?v=4`, and the map picture as `images/garden-map.jpg?v=2`. Whenever you change one of those files, bump its number in `index.html` so visitors get the new version. `plants.csv` is always fetched fresh, so it needs no number.
+- **Browser caching:** `index.html` loads `style.css?v=6`, `app.js?v=6` and `data/sections.js?v=4`, and the map picture as `images/garden-map.svg?v=1`. Whenever you change one of those files, bump its number in `index.html` so visitors get the new version. `plants.csv` is always fetched fresh, so it needs no number.
 - Test changes before publishing if you can, at both phone and computer widths.
 
 ## Still to do (as of the handoff)
 
-1. Real site title and intro sentence (now "The Garden" / "A shady, tree-filled yard.").
+1. Done: intro is "An all-Oregon native garden with diverse habitats from shady, tree-filled areas, to full-sun areas." and title is "Jack’s Oregon Native Plants Garden" (owner's choice, Dec 2026).
 2. Real names (and optional one-line descriptions) for the numbered areas. The outlines are done.
 3. Done: plant list in `data/plants.csv` (botanical names still optional to add).
 4. Plant photos (the owner has high-quality photos).

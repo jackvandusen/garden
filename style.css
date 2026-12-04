@@ -225,3 +225,33 @@ dialog#viewer::backdrop { background: rgba(8, 12, 10, .85); }
 .viewer-notes { margin: .5rem 0 0; }
 
 .nowrap { white-space: nowrap; }
+
+/* Map markers: numbered badges and place names drawn over the map */
+#map-labels { pointer-events: none; }
+#map-labels .badge circle {
+  fill: #fffdf7;
+  stroke: #2f3b33;
+  stroke-width: 4;
+  filter: drop-shadow(0 3px 3px rgba(40, 32, 20, 0.25));
+}
+#map-labels .badge text {
+  font-family: "Fraunces", Georgia, serif;
+  font-weight: 600;
+  font-size: 50px;
+  fill: #24302a;
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+#map-labels .badge-sm circle { stroke-width: 3; }
+#map-labels .badge-sm text { font-size: 30px; }
+#map-labels .place {
+  font-family: "Source Sans 3", system-ui, sans-serif;
+  font-weight: 600;
+  font-size: 34px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  fill: #8a7f6d;
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+#map-labels .place-dark { fill: #e9e4da; }
